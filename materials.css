@@ -24,6 +24,7 @@ h1,h2,h3{font-family:var(--fd);font-weight:var(--hw);letter-spacing:var(--ls);li
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:var(--hw) 18px/1.1 var(--fd);letter-spacing:var(--ls);white-space:nowrap}
 .brand img{border-radius:50%}
 .brand i{width:20px;height:20px;background:var(--acc);display:block;flex:0 0 auto}
+.brand img.brand__mark{border-radius:0;width:auto;height:36px;display:block;flex:0 0 auto}
 .dbar__act{display:flex;gap:10px;flex-wrap:wrap}
 .dhero{padding:clamp(40px,7vw,96px) 0 clamp(20px,3vw,40px)}
 .dtag{display:inline-block;font:600 14px/1 var(--ft);padding:9px 14px;border-radius:var(--rb);background:var(--soft);color:var(--acc-deep);margin-bottom:22px}
