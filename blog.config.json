@@ -18,7 +18,7 @@
   "ctaButton": "Вызвать замерщика",
   "ctaUrl": "/#contact",
   "disclaimer": "",
-  "telegramNotify": false,
+  "telegramNotify": true,
   "cadenceDays": 7,
   "homeLatest": 3,
   "staticPages": [
