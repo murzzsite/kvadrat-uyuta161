@@ -3,14 +3,6 @@
   "updated": "2026-12-07",
   "awaiting": [
     {
-      "slug": "etapy-remonta-kvartiry-chto-v-smete",
-      "path": "articles/etapy-remonta-kvartiry-chto-v-smete.md",
-      "title": "Этапы ремонта квартиры: порядок работ и что должно быть в смете",
-      "description": "Этапы ремонта квартиры по порядку: от договора и черновых работ до чистовой отделки и ключей. Что входит в смету и как принимать каждый этап.",
-      "reading_time": "10 мин чтения",
-      "preview_url": "https://cvadrat-uyuta161.ru/blog/preview/059cc3701ee2/etapy-remonta-kvartiry-chto-v-smete/"
-    },
-    {
       "slug": "kak-proverit-podryadchika-i-dogovor-na-remont",
       "path": "articles/kak-proverit-podryadchika-i-dogovor-na-remont.md",
       "title": "Как проверить подрядчика для ремонта квартиры и на что смотреть в договоре",
@@ -36,5 +28,12 @@
     }
   ],
   "scheduled": [],
-  "published": []
+  "published": [
+    {
+      "slug": "etapy-remonta-kvartiry-chto-v-smete",
+      "title": "Этапы ремонта квартиры: порядок работ и что должно быть в смете",
+      "url": "https://cvadrat-uyuta161.ru/blog/etapy-remonta-kvartiry-chto-v-smete/",
+      "date": "2026-12-07"
+    }
+  ]
 }
