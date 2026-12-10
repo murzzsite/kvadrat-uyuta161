@@ -214,7 +214,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/GVPNL2N7FM'
   $('#wPrev')?.addEventListener('click', () => by(-1));
   $('#wNext')?.addEventListener('click', () => by(1));
   let dragging = false, dx = 0, sl = 0, moved = false;
-  rail.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; dragging = true; moved = false; dx = e.clientX; sl = rail.scrollLeft; });
+  rail?.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; dragging = true; moved = false; dx = e.clientX; sl = rail.scrollLeft; });
   addEventListener('pointermove', e => {
     if (!dragging) return;
     const d = e.clientX - dx;
