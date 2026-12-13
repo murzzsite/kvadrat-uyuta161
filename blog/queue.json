@@ -1,13 +1,8 @@
 {
   "site": "https://cvadrat-uyuta161.ru",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "awaiting": [],
   "scheduled": [
-    {
-      "slug": "kak-proverit-podryadchika-i-dogovor-na-remont",
-      "title": "Как проверить подрядчика для ремонта квартиры и на что смотреть в договоре",
-      "date": "2026-12-14"
-    },
     {
       "slug": "remont-novostroyki-chernovaya-i-chistovaya",
       "title": "Ремонт в новостройке: что входит в черновую и чистовую отделку",
@@ -20,6 +15,12 @@
     }
   ],
   "published": [
+    {
+      "slug": "kak-proverit-podryadchika-i-dogovor-na-remont",
+      "title": "Как проверить подрядчика для ремонта квартиры и на что смотреть в договоре",
+      "url": "https://cvadrat-uyuta161.ru/blog/kak-proverit-podryadchika-i-dogovor-na-remont/",
+      "date": "2026-12-14"
+    },
     {
       "slug": "etapy-remonta-kvartiry-chto-v-smete",
       "title": "Этапы ремонта квартиры: порядок работ и что должно быть в смете",
