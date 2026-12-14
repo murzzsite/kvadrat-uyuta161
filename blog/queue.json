@@ -1,21 +1,17 @@
 {
   "site": "https://cvadrat-uyuta161.ru",
   "updated": "2026-12-14",
-  "awaiting": [
-    {
-      "slug": "remont-sanuzla-pod-klyuch-rostov",
-      "path": "articles/remont-sanuzla-pod-klyuch-rostov.md",
-      "title": "Ремонт санузла под ключ: что проверить на каждом этапе",
-      "description": "Из чего состоит ремонт санузла под ключ: демонтаж, трубы, гидроизоляция, плитка и сантехника. Что проверить до того, как всё закроют.",
-      "reading_time": "4 мин чтения",
-      "preview_url": "https://cvadrat-uyuta161.ru/blog/preview/935598feba5a/remont-sanuzla-pod-klyuch-rostov/"
-    }
-  ],
+  "awaiting": [],
   "scheduled": [
     {
       "slug": "remont-novostroyki-chernovaya-i-chistovaya",
       "title": "Ремонт в новостройке: что входит в черновую и чистовую отделку",
       "date": "2026-12-17"
+    },
+    {
+      "slug": "remont-sanuzla-pod-klyuch-rostov",
+      "title": "Ремонт санузла под ключ: что проверить на каждом этапе",
+      "date": "2026-12-24"
     },
     {
       "slug": "stoimost-remonta-kvartiry-pod-klyuch-rostov",
