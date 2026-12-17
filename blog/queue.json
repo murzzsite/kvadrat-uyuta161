@@ -1,13 +1,8 @@
 {
   "site": "https://cvadrat-uyuta161.ru",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "awaiting": [],
   "scheduled": [
-    {
-      "slug": "remont-novostroyki-chernovaya-i-chistovaya",
-      "title": "Ремонт в новостройке: что входит в черновую и чистовую отделку",
-      "date": "2026-12-17"
-    },
     {
       "slug": "remont-sanuzla-pod-klyuch-rostov",
       "title": "Ремонт санузла под ключ: что проверить на каждом этапе",
@@ -20,6 +15,12 @@
     }
   ],
   "published": [
+    {
+      "slug": "remont-novostroyki-chernovaya-i-chistovaya",
+      "title": "Ремонт в новостройке: что входит в черновую и чистовую отделку",
+      "url": "https://cvadrat-uyuta161.ru/blog/remont-novostroyki-chernovaya-i-chistovaya/",
+      "date": "2026-12-17"
+    },
     {
       "slug": "kak-proverit-podryadchika-i-dogovor-na-remont",
       "title": "Как проверить подрядчика для ремонта квартиры и на что смотреть в договоре",
