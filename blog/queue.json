@@ -1,20 +1,21 @@
 {
   "site": "https://cvadrat-uyuta161.ru",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "awaiting": [],
   "scheduled": [
     {
       "slug": "remont-sanuzla-pod-klyuch-rostov",
       "title": "Ремонт санузла под ключ: что проверить на каждом этапе",
       "date": "2026-12-24"
-    },
-    {
-      "slug": "stoimost-remonta-kvartiry-pod-klyuch-rostov",
-      "title": "Стоимость ремонта квартиры под ключ в Ростове-на-Дону: из чего складывается цена",
-      "date": "2026-12-21"
     }
   ],
   "published": [
+    {
+      "slug": "stoimost-remonta-kvartiry-pod-klyuch-rostov",
+      "title": "Стоимость ремонта квартиры под ключ в Ростове-на-Дону: из чего складывается цена",
+      "url": "https://cvadrat-uyuta161.ru/blog/stoimost-remonta-kvartiry-pod-klyuch-rostov/",
+      "date": "2026-12-21"
+    },
     {
       "slug": "remont-novostroyki-chernovaya-i-chistovaya",
       "title": "Ремонт в новостройке: что входит в черновую и чистовую отделку",
