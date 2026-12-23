@@ -1,49 +1,42 @@
-/* Cookie choice and the existing analytics counter. */
+/* Unified choice for optional analytics. Existing project and counter IDs retained. */
 (function () {
   'use strict';
-  const KEY = "cookieOk";
-  const source = document.currentScript;
-  const tracking = source && source.hasAttribute('data-metrika');
-  const base = source && source.src ? new URL('.', source.src).href : '/';
-  function loadMetrika() {
-    if (!tracking || window.__ymLoaded) return;
-    window.__ymLoaded = true;
-    window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
-    window.ym.l = Date.now();
-    const tag = document.createElement('script');
-    tag.async = true;
-    tag.src = "https://mc.yandex.ru/metrika/tag.js";
-    document.head.appendChild(tag);
-    window.ym(114698940, 'init', {"clickmap":true,"trackLinks":true,"accurateTrackBounce":true,"webvisor":false});
-  }
-  let choice;
+  const tag = document.currentScript;
+  const hasMetrika = tag.hasAttribute('data-metrika');
+  const hasHit = tag.hasAttribute('data-hit');
+  const KEY = "cookieOk", YES = "yes", NO = "no";
+  const ID = 114698940;
+  let choice, loaded = false;
   try { choice = localStorage.getItem(KEY); } catch (_) {}
-  if (choice === 'yes') { loadMetrika(); return; }
-  if (choice === 'no') return;
-  function show() {
-    let bar = null;
-    if (!bar) {
-      const styles = document.createElement('style');
-      styles.textContent = ".consentBar{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:700px;margin:0 auto;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 16px;font:14px/1.45 Onest,system-ui,sans-serif;background:#F8F8F5;color:#16222B;border:2px solid #16222B;box-shadow:0 10px 30px -12px #16222B59}.consentBar p{margin:0;flex:1 1 260px}.consentBar a{color:inherit;text-decoration:underline}.consentBar__actions{display:flex;gap:8px;flex-wrap:wrap}.consentBar button{font:600 14px/1.2 Onest,system-ui,sans-serif;padding:11px 15px;min-height:44px;border:1px solid currentColor;cursor:pointer;background:#16222B;color:#F8F8F5}.consentBar [data-cookie-choice=\"no\"]{background:transparent;color:inherit}.consentBar button:focus-visible{outline:2px solid currentColor;outline-offset:3px}@media(max-width:480px){.consentBar__actions{width:100%}.consentBar button{flex:1}}" ;
-      document.head.appendChild(styles);
-      bar = document.createElement('div');
-      bar.className = 'consentBar';
-      bar.setAttribute('role','region');
-      bar.setAttribute('aria-label','Уведомление о cookie');
-      bar.innerHTML = '<p>Сайт хранит технические данные. С вашего согласия подключаем Яндекс Метрику для статистики посещений. <a href="' + base + 'privacy.html">Подробнее</a></p><div class="consentBar__actions"><button type="button" data-cookie-choice="yes">Принять</button><button type="button" data-cookie-choice="no">Только необходимые</button></div>';
-      document.body.appendChild(bar);
+  const policy = new URL('privacy.html', tag.src).href;
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    if (hasMetrika && ID && !window.ym) {
+      window.ym = function () { (window.ym.a = window.ym.a || []).push(arguments); };
+      window.ym.l = Date.now();
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + ID;
+      document.head.appendChild(script);
+      window.ym(ID, 'init', {"clickmap":true,"trackLinks":true,"accurateTrackBounce":true,"webvisor":false});
     }
-    bar.hidden = false;
-    const accept = bar.querySelector('[data-cookie-choice="yes"], #cookieOk');
-    const decline = bar.querySelector('[data-cookie-choice="no"], #cookieNo');
-    function choose(value) {
-      try { localStorage.setItem(KEY,value); } catch (_) {}
-      bar.hidden = true;
-      if (bar.classList.contains('consentBar')) bar.remove();
-      if (value === 'yes') loadMetrika();
+    if (hasHit) {
+      const endpoint = 'https://lead-relay.leestygpt.workers.dev/hit';
+      const body = JSON.stringify({s:"kvadrat-uyuta161",p:location.pathname || '/',r:document.referrer,consent:true});
+      try { if (!navigator.sendBeacon || !navigator.sendBeacon(endpoint,body)) fetch(endpoint,{method:'POST',body,keepalive:true,mode:'no-cors'}).catch(()=>{}); } catch (_) {}
     }
-    accept.addEventListener('click', () => choose('yes'));
-    decline.addEventListener('click', () => choose('no'));
   }
-  if (document.body) show(); else document.addEventListener('DOMContentLoaded',show,{once:true});
+  const style = document.createElement('style');
+  style.textContent = ":root{--ac-color:#16222b}#analytics-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483640;margin:auto;max-width:760px;padding:14px 16px;background:#fff;color:#17202a;border:1px solid #d5dadf;border-radius:10px;box-shadow:0 6px 26px #0002;font:15px/1.45 system-ui,sans-serif;box-sizing:border-box}#analytics-consent p{margin:0 0 10px}#analytics-consent a{color:inherit;text-decoration:underline}#analytics-consent button,#analytics-settings{font:600 14px/1.2 system-ui,sans-serif;padding:9px 13px;border:1px solid var(--ac-color);background:#fff;color:var(--ac-color);border-radius:8px;cursor:pointer;margin:4px}#analytics-consent button[data-choice=yes]{background:var(--ac-color);color:#fff}#analytics-settings{position:fixed;bottom:9px;left:9px;z-index:10000;font-size:12px;padding:6px 8px;box-shadow:0 2px 6px #0002}#analytics-consent[hidden],#analytics-settings[hidden]{display:none!important}@media(max-width:480px){#analytics-consent{padding:10px 12px}#analytics-consent button{margin:3px}}";
+  document.head.appendChild(style);
+  const panel = document.createElement('div'); panel.id = 'analytics-consent'; panel.setAttribute('role','region');panel.setAttribute('aria-label','Выбор использования cookie');
+  const text = document.createElement('p');text.append('Мы используем необходимые cookie и локальное хранилище для работы сайта. По вашему выбору можем собирать статистику посещений. ');
+  const a=document.createElement('a');a.href=policy;a.textContent='Политика конфиденциальности';text.append(a);panel.append(text);
+  const opts=document.createElement('div');for(const [v,t] of [['yes','Принять'],['no','Только необходимые']]){const b=document.createElement('button');b.type='button';b.dataset.choice=v;b.textContent=t;opts.append(b);}panel.append(opts);
+  const settings=document.createElement('button');settings.id='analytics-settings';settings.type='button';settings.textContent='Настройки cookie';settings.setAttribute('aria-label','Изменить выбор использования cookie');
+  document.body.append(panel,settings);
+  const show=()=>{panel.hidden=false;settings.hidden=true;};const hide=()=>{panel.hidden=true;settings.hidden=false;};settings.addEventListener('click',show);
+  panel.addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.choice;if(!v)return;const previous=choice;choice=v==='yes'?YES:NO;try{localStorage.setItem(KEY,choice);}catch(_){}hide();if(v==='yes')load();else if(previous===YES&&loaded){for(const cookie of document.cookie.split(';')){const name=cookie.split('=')[0].trim();if(name.startsWith('_ym_'))document.cookie=name+'=; Max-Age=0; path=/';}location.reload();}});
+  if(choice===YES){hide();load();}else if(choice===NO)hide();else show();
 })();
