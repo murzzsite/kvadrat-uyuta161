@@ -161,23 +161,22 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/GVPNL2N7FM'
 
   /* ============ calculator ============ */
   const area = $('#area'), areaOut = $('#areaOut'), totalEl = $('#total'), note = $('#totalNote'), tilesBox = $('#tiles'), tilesN = $('#tilesN');
-  const FILL = { 6000: '#9C9E99', 8000: '#D8B98E', 10000: '#D8B98E', 12000: '#D8B98E', 15000: '#C79F68', 18000: '#A9BDB8' };
+  const FILL = { rough: '#9C9E99', finish: '#D8B98E', plan: '#D8B98E', capital: '#D8B98E', house: '#C79F68', bath: '#A9BDB8' };
   const cells = [];
   for (let i = 0; i < 260; i++) { const el = document.createElement('i'); tilesBox.appendChild(el); cells.push(el); }
-  let summary = '', shown = 0, anim, prevN = 0;
+  let summary = '', prevN = 0;
   const calc = () => {
     const k = $('input[name="kind"]:checked');
-    const rate = +k.value, min = +k.dataset.min, max = +k.dataset.max;
+    const kind = k.value, start = k.dataset.start ? Number(k.dataset.start) : null, min = +k.dataset.min, max = +k.dataset.max;
     if (+area.min !== min || +area.max !== max) {
       area.min = min; area.max = max;
       area.value = clamp(+area.value, min, max);
-      if (rate === 18000) area.value = 6;
+      if (kind === 'bath') area.value = 6;
       else if (+area.value < min) area.value = min;
     }
     const a = +area.value;
     areaOut.textContent = a;
-    const total = a * rate;
-    const fill = FILL[rate];
+    const fill = FILL[kind];
     tilesBox.style.setProperty('--fill', fill);
     cells.forEach((c, i) => {
       const on = i < a;
@@ -186,19 +185,10 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/GVPNL2N7FM'
       c.classList.toggle('on', on);
     });
     prevN = a; tilesN.textContent = a;
-    note.textContent = rate === 18000
-      ? 'Ориентир стоимости работ по площади пола. Сантехника и плитка не входят. Точную смету инженер сделает на бесплатном замере.'
-      : 'Ориентир стоимости работ, материалы не входят. Точную смету с учётом состояния стен инженер сделает на бесплатном замере.';
-    cancelAnimationFrame(anim);
-    const from = shown, t0 = performance.now();
-    const step = t => {
-      const p = reduce ? 1 : clamp((t - t0) / 450, 0, 1);
-      shown = from + (total - from) * (1 - Math.pow(1 - p, 3));
-      totalEl.textContent = 'от ' + fmt(shown) + ' ₽';
-      if (p < 1) anim = requestAnimationFrame(step);
-    };
-    anim = requestAnimationFrame(step);
-    summary = `Калькулятор: ${k.dataset.k}, ${a} м², ориентир от ${fmt(total)} ₽ (${fmt(rate)} ₽/м²)`;
+    totalEl.textContent = start ? 'от ' + fmt(start) + ' ₽' : 'По смете';
+    note.textContent = start ? 'Стартовая сумма указана без единицы расчёта. Уточним состав работ и сделаем точную смету на бесплатном замере.' : 'Стоимость определим после уточнения состава работ и бесплатного замера.';
+    summary = `Запрос сметы: ${k.dataset.k}, ${a} м²`;
+    if (start) summary += `, стартовая сумма от ${fmt(start)} ₽, единицу расчёта уточнить`;
   };
   $$('input[name="kind"]').forEach(i => i.addEventListener('change', calc));
   area.addEventListener('input', calc);
