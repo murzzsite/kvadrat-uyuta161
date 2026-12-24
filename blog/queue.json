@@ -1,37 +1,31 @@
 {
   "site": "https://cvadrat-uyuta161.ru",
-  "updated": "2026-12-23",
-  "awaiting": [
+  "updated": "2026-12-24",
+  "awaiting": [],
+  "scheduled": [
     {
       "slug": "elektrika-pered-remontom-plan",
-      "path": "articles/elektrika-pered-remontom-plan.md",
       "title": "План электрики перед ремонтом квартиры: что обсудить на замере",
-      "description": "Когда отделка готова, поздно менять расположение розеток без дополнительных работ. Поэтому точки питания и бытовую технику удобнее обсудить до начала чистовой отделки.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://cvadrat-uyuta161.ru/blog/preview/d4689561f0e6/elektrika-pered-remontom-plan/"
+      "date": "2026-12-30"
     },
     {
       "slug": "kak-sravnit-dve-smety-remonta",
-      "path": "articles/kak-sravnit-dve-smety-remonta.md",
       "title": "Как сравнить две сметы на ремонт квартиры",
-      "description": "Две сметы с одинаковой общей стоимостью могут описывать разный объём работ. Чтобы принять решение, сравните их по конкретным позициям и уточните условия до договора.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://cvadrat-uyuta161.ru/blog/preview/d9446c6a15fc/kak-sravnit-dve-smety-remonta/"
-    }
-  ],
-  "scheduled": [
+      "date": "2027-01-02"
+    },
     {
       "slug": "priemka-remonta-kvartiry-list",
       "title": "Приёмка ремонта квартиры: что проверить перед завершением работ",
       "date": "2026-12-27"
-    },
-    {
-      "slug": "remont-sanuzla-pod-klyuch-rostov",
-      "title": "Ремонт санузла под ключ: что проверить на каждом этапе",
-      "date": "2026-12-24"
     }
   ],
   "published": [
+    {
+      "slug": "remont-sanuzla-pod-klyuch-rostov",
+      "title": "Ремонт санузла под ключ: что проверить на каждом этапе",
+      "url": "https://cvadrat-uyuta161.ru/blog/remont-sanuzla-pod-klyuch-rostov/",
+      "date": "2026-12-24"
+    },
     {
       "slug": "stoimost-remonta-kvartiry-pod-klyuch-rostov",
       "title": "Стоимость ремонта квартиры под ключ в Ростове-на-Дону: из чего складывается цена",
