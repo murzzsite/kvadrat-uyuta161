@@ -5,7 +5,7 @@ slug: "priemka-remonta-kvartiry-list"
 h1: "Приёмка ремонта квартиры: что проверить перед завершением работ"
 category: "Как проходит ремонт"
 keywords: []
-status: approved
+status: published
 notified: true
 date: 2026-12-27
 ---

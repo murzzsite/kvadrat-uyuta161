@@ -1,6 +1,6 @@
 {
   "site": "https://cvadrat-uyuta161.ru",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "awaiting": [],
   "scheduled": [
     {
@@ -12,14 +12,15 @@
       "slug": "kak-sravnit-dve-smety-remonta",
       "title": "Как сравнить две сметы на ремонт квартиры",
       "date": "2027-01-02"
-    },
-    {
-      "slug": "priemka-remonta-kvartiry-list",
-      "title": "Приёмка ремонта квартиры: что проверить перед завершением работ",
-      "date": "2026-12-27"
     }
   ],
   "published": [
+    {
+      "slug": "priemka-remonta-kvartiry-list",
+      "title": "Приёмка ремонта квартиры: что проверить перед завершением работ",
+      "url": "https://cvadrat-uyuta161.ru/blog/priemka-remonta-kvartiry-list/",
+      "date": "2026-12-27"
+    },
     {
       "slug": "remont-sanuzla-pod-klyuch-rostov",
       "title": "Ремонт санузла под ключ: что проверить на каждом этапе",
