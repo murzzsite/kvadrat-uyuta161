@@ -1,13 +1,8 @@
 {
   "site": "https://cvadrat-uyuta161.ru",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "awaiting": [],
   "scheduled": [
-    {
-      "slug": "elektrika-pered-remontom-plan",
-      "title": "План электрики перед ремонтом квартиры: что обсудить на замере",
-      "date": "2026-12-30"
-    },
     {
       "slug": "kak-sravnit-dve-smety-remonta",
       "title": "Как сравнить две сметы на ремонт квартиры",
@@ -15,6 +10,12 @@
     }
   ],
   "published": [
+    {
+      "slug": "elektrika-pered-remontom-plan",
+      "title": "План электрики перед ремонтом квартиры: что обсудить на замере",
+      "url": "https://cvadrat-uyuta161.ru/blog/elektrika-pered-remontom-plan/",
+      "date": "2026-12-30"
+    },
     {
       "slug": "priemka-remonta-kvartiry-list",
       "title": "Приёмка ремонта квартиры: что проверить перед завершением работ",

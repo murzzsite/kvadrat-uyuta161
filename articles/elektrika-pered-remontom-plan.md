@@ -5,7 +5,7 @@ slug: "elektrika-pered-remontom-plan"
 h1: "План электрики перед ремонтом квартиры: что обсудить на замере"
 category: "Как проходит ремонт"
 keywords: []
-status: approved
+status: published
 notified: true
 date: 2026-12-30
 ---
