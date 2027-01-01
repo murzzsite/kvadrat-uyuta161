@@ -210,6 +210,7 @@ const authorName = CFG.author?.name || CFG.siteName;
 const ctaUrl = fixUrl(CFG.ctaUrl || '/#contact');
 // Only published article links carry the selected topic. Preserve the shared navigation.
 const articleTopics = {
+  "kak-sravnit-dve-smety-remonta": "estimate",
   "elektrika-pered-remontom-plan": "wiring",
   "priemka-remonta-kvartiry-list": "handover",
   "remont-sanuzla-pod-klyuch-rostov": "bathroom",
@@ -218,8 +219,16 @@ const articleTopics = {
   "kak-proverit-podryadchika-i-dogovor-na-remont": "agreement",
   "etapy-remonta-kvartiry-chto-v-smete": "steps"
 };
+const quoteLinks = {
+  "stoimost-remonta-kvartiry-pod-klyuch-rostov": "<aside style=\"border-top:3px solid var(--red,#b21f15);padding:22px 0;margin:28px 0\"><h2 style=\"margin:0 0 12px;font-size:clamp(20px,3vw,26px);line-height:1.28\">Уже есть две цены на ремонт?</h2><p style=\"margin:0 0 8px\">Сложите доплаты за материалы, подъём и вывоз мусора. Посмотрите, какие расходы ещё предстоит уточнить.</p><a style=\"display:inline-block;padding:12px 0;text-decoration:underline;text-underline-offset:.24em;font-weight:600;color:var(--ink,#16222b)\" href=\"/smety/\">Сравнить две сметы</a></aside>\n  ",
+  "etapy-remonta-kvartiry-chto-v-smete": "<aside style=\"border-top:3px solid var(--red,#b21f15);padding:22px 0;margin:28px 0\"><h2 style=\"margin:0 0 12px;font-size:clamp(20px,3vw,26px);line-height:1.28\">Какие этапы попали в смету?</h2><p style=\"margin:0 0 8px\">Сверьте демонтаж, подготовку стен и отделку. Получите отдельный список вопросов для каждого подрядчика.</p><a style=\"display:inline-block;padding:12px 0;text-decoration:underline;text-underline-offset:.24em;font-weight:600;color:var(--ink,#16222b)\" href=\"/smety/\">Сравнить две сметы</a></aside>\n  ",
+  "kak-proverit-podryadchika-i-dogovor-na-remont": "<aside style=\"border-top:3px solid var(--red,#b21f15);padding:22px 0;margin:28px 0\"><h2 style=\"margin:0 0 12px;font-size:clamp(20px,3vw,26px);line-height:1.28\">До встречи с подрядчиком</h2><p style=\"margin:0 0 8px\">Отметьте спорные позиции в двух предложениях. Вопросы о работах можно скопировать без цен второго подрядчика.</p><a style=\"display:inline-block;padding:12px 0;text-decoration:underline;text-underline-offset:.24em;font-weight:600;color:var(--ink,#16222b)\" href=\"/smety/\">Сравнить две сметы</a></aside>\n  ",
+  "kak-sravnit-dve-smety-remonta": "<aside style=\"border-top:3px solid var(--red,#b21f15);padding:22px 0;margin:28px 0\"><h2 style=\"margin:0 0 12px;font-size:clamp(20px,3vw,26px);line-height:1.28\">Заполните сравнение на телефоне</h2><p style=\"margin:0 0 8px\">Отметьте, что входит в каждую смету. Отдельно укажите доплаты и сохраните вопросы для подрядчиков.</p><a style=\"display:inline-block;padding:12px 0;text-decoration:underline;text-underline-offset:.24em;font-weight:600;color:var(--ink,#16222b)\" href=\"/smety/\">Сравнить две сметы</a></aside>\n  "
+};
 function articleWithTopic(a) {
-  const page = renderArticle(a);
+  const page = Object.prototype.hasOwnProperty.call(quoteLinks, a.slug)
+    ? renderArticle(a).replace('<aside class="b-cta">', block => quoteLinks[a.slug] + block)
+    : renderArticle(a);
   if (!Object.prototype.hasOwnProperty.call(articleTopics, a.slug)) return page;
   const key = articleTopics[a.slug];
   return page.replace(/<main class="blog">[\s\S]*?<\/main>/, block => block
@@ -331,6 +340,7 @@ fs.writeFileSync(path.join(outBlog, 'index.html'), page({
 
 // ---------- sitemap / feed / robots ----------
 const pages = (CFG.staticPages || ['/']).map(p => ({ loc: SITE + (p === '/' ? '/' : p), lastmod: TODAY, pr: p === '/' ? '1.0' : '0.5' }));
+pages.push({ loc: SITE + '/smety/', lastmod: '2027-01-01', pr: '0.6' });
 const urls = [...pages, { loc: `${SITE}/blog/`, lastmod: published[0]?.date || TODAY, pr: '0.8' }, ...published.map(a => ({ loc: `${SITE}/blog/${a.slug}/`, lastmod: a.fm.updated || a.date, pr: '0.7' }))];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.pr}</priority></url>`).join('\n')}\n</urlset>\n`);
 

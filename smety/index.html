@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сравнить две сметы на ремонт квартиры | Квадрат Уюта 161</title>
+<meta name="description" content="Сравните суммы из двух смет, отметьте доставку, подъём, подготовку стен и другие доплаты. Получите отдельный список вопросов для каждого подрядчика.">
+<link rel="canonical" href="https://cvadrat-uyuta161.ru/smety/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;family=Unbounded:wght@500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eceeea;color:#16222b;font:400 17px/1.53 Onest,system-ui,sans-serif}
+main,header,footer{max-width:1080px;padding-inline:clamp(16px,4vw,48px);margin:auto}header,.logo,footer{display:flex;align-items:center;gap:12px}
+header,footer{justify-content:space-between;flex-wrap:wrap;padding-block:22px;border-bottom:1px solid #b4bdb9}
+.logo,.small,.num,h1,h2,.money{font-family:Unbounded,Onest,system-ui,sans-serif;font-weight:500;line-height:1.22;letter-spacing:-.025em}
+.logo{font-size:clamp(14px,2.1vw,18px);text-decoration:none}.logo img{object-fit:contain}
+a{color:inherit;text-underline-offset:.2em}a:hover{color:#a62319}
+h1{font-size:clamp(29px,5.3vw,60px);max-width:16em;margin:.4em 0;letter-spacing:-.04em;text-wrap:balance}
+h2{font-size:clamp(20px,3vw,30px);margin:0 0 .6em}p{margin:0 0 1em;max-width:66ch}p:last-child{margin-bottom:0}
+.intro{padding-block:clamp(24px,5vw,56px) 28px}.small{color:#a6241b;font-size:13px}.num{font-size:14px;color:#a6241b;margin-right:10px}
+.rule{background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 12px);height:7px;color:#82948a;border-top:1px solid;margin-bottom:26px}
+input,select,button,textarea{font:inherit;color:inherit;min-height:48px;min-width:0;width:100%;padding:10px 12px;border:1px solid #9faeaa;border-radius:0;background:white;line-height:1.35}
+input{font-variant-numeric:tabular-nums}input[aria-invalid=true]{border:2px solid #b21f15}input::placeholder{color:#64716d}
+:focus-visible{outline:3px solid #a62319;outline-offset:3px}
+button,.cta{cursor:pointer;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:12px 19px;font-weight:600;background:#16222b;color:white;border:0;text-decoration:none}
+button:hover{background:#34444e}.cta{background:#b21f15}.cta:hover{background:#8c1c13;color:white}
+.row{display:grid;grid-template-columns:1.12fr repeat(2,minmax(0,1fr));gap:18px;align-items:start;border-top:1px solid #c0c8c0;padding:16px 0}
+.row>*,.two>*{min-width:0}label,.lab{display:block;color:#34444e;font-size:15px;margin-bottom:6px}
+.row strong{display:block;line-height:1.34}.sub{font-size:15px;color:#34444e;margin:4px 0 0}
+.extra{margin-top:8px}.error,.warn{font-size:15px;color:#981c12;margin-top:5px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.scores{background:#16222b;color:white;padding:clamp(16px,3vw,30px);border-top:5px solid #d52b1f;margin:18px 0 40px}
+.scores .lab{color:#c6ddd4}.money{font-size:clamp(19px,3vw,30px);display:block;overflow-wrap:anywhere;letter-spacing:-.03em}
+.scores p{font-size:16px;margin:6px 0}.scores>p{max-width:none;padding-top:14px;margin-top:16px;border-top:1px solid #7d8c92}
+textarea{min-height:203px;resize:vertical;font-size:16px;background:#fffefa;margin-bottom:6px}.msg{min-height:28px;font-size:15px;margin-top:7px}
+.final{border-top:1px solid #a2b0ad;margin-top:18px;padding:32px 0 42px}.final p{max-width:58ch}
+footer{border-top:1px solid #b4bdb9;border-bottom:0;font-size:15px;color:#34444e}
+[hidden]{display:none!important}.print{display:none}
+@media(max-width:700px){.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.row>div:first-child{grid-column:1/-1}
+input,select{font-size:16px;padding:10px 6px}.two{grid-template-columns:1fr;gap:16px}.logo img{width:24px;height:34px}
+header{padding-block:14px}header>a:last-child{font-size:15px}.scores{margin-bottom:28px}textarea{min-height:162px}}
+@media(max-width:385px){.row{grid-template-columns:1fr}.row>div+div{padding-left:12px;border-left:2px solid #bdc9c4}}
+@media print{body{background:white;color:black;font-size:10pt}header,footer,.final,.intro p,.rule,.msg,button,textarea,.num,.extra,.sub,.small,.row select,.row input,#items .row label{display:none}
+.print{display:block;white-space:pre-line}.row{display:grid;grid-template-columns:1.12fr repeat(2,1fr);padding:6px 0;gap:10px;break-inside:avoid}
+.intro{padding:0}h1{font-size:20pt}h2,.money{font-size:13pt}.scores{padding:8px;border-block:1px solid black;margin:10px 0;background:white;color:black;break-inside:avoid}
+.scores .lab{color:black}.scores p{font-size:10pt}.two{grid-template-columns:1fr 1fr}.ask{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="/"><img src="/img/logo.png" width="30" height="43" alt="">Квадрат Уюта 161</a><a href="/blog/">Статьи о ремонте</a></header>
+<main>
+<div class="intro">
+<div class="small">Ремонт квартиры / Ростов-на-Дону</div>
+<h1>Сравните две сметы</h1>
+<p>Перенесите итог из каждого предложения. Проверьте, что совпадают площадь квартиры, перечень комнат и тип отделки. Затем отметьте, за что нужно платить отдельно.</p>
+<p class="sub">Суммы остаются в этой вкладке. Здесь нет загрузки документов. Прежде чем закрыть страницу, скопируйте вопросы или сохраните расчёт через печать.</p>
+</div>
+<div class="rule"></div>
+<noscript><p>Для расчёта включите JavaScript. Можно также <a href="/?topic=estimate#contact">запросить смету у замерщика</a>.</p></noscript>
+<section id="sheet" hidden>
+<h2><span class="num">01</span>Суммы по предложениям</h2>
+<div class="row"><div><strong>Итого по смете</strong><p class="sub">Укажите рубли с учётом уже включённых работ.</p></div>
+<div><label for="base0">Смета А, ₽</label><input id="base0" inputmode="decimal" autocomplete="off" placeholder="Сумма"><div id="base0err" class="error"></div><span class="print"></span></div>
+<div><label for="base1">Смета Б, ₽</label><input id="base1" inputmode="decimal" autocomplete="off" placeholder="Сумма"><div id="base1err" class="error"></div><span class="print"></span></div></div>
+<h2 style="margin-top:24px"><span class="num">02</span>Что входит в стоимость</h2>
+<p>Выбирайте «Доплата» только для расходов сверх указанного итога. Например, если подъём уже входит в доставку, второй раз сумму вводить не нужно.</p>
+<div id="items"></div>
+<div class="scores" aria-live="polite" aria-atomic="true"><div class="two">
+<div><span class="lab">А · с известными доплатами</span><strong class="money" id="sum0"></strong><p id="note0"></p></div>
+<div><span class="lab">Б · с известными доплатами</span><strong class="money" id="sum1"></strong><p id="note1"></p></div>
+</div><p id="diff"></p></div>
+<h2><span class="num">03</span>Что спросить у подрядчиков</h2>
+<p>У каждого предложения свой список. В сообщение попадут вопросы о составе работ без сумм и данных второго подрядчика.</p>
+<div class="two" id="requests"></div>
+<button style="width:auto;background:transparent;color:inherit;border:1px solid" id="print" type="button">Печать или сохранение в PDF</button>
+</section>
+<div class="final"><h2>Нужна смета по вашей квартире?</h2>
+<p>На бесплатном замере в Ростове-на-Дону и области разберём объём работ. Укажите в заявке площадь, тип отделки и что хотите уточнить. Цифры из сравнения в заявку не переносятся.</p>
+<a class="cta" href="/?topic=estimate#contact">Вызвать замерщика</a></div>
+</main>
+<footer><span>Квадрат Уюта 161</span><a href="/blog/stoimost-remonta-kvartiry-pod-klyuch-rostov/">Из чего складывается стоимость ремонта</a></footer>
+<script>
+(() => {
+  const lines = [
+    ["Демонтаж","Снятие старой отделки, разбор перегородок","Что именно будете демонтировать и как посчитан объём?"],
+    ["Подготовка поверхностей","Выравнивание стен и пола, грунтовка","Что заложено на выравнивание стен и пола, как учтены перепады?"],
+    ["Электрика и сантехника","Количество точек, перенос выводов","Сколько розеток, выключателей и выводов воды учтено, входит ли их перенос?"],
+    ["Черновые материалы","Смеси, кабель, трубы и крепёж","Какие черновые материалы и в каких количествах уже посчитаны?"],
+    ["Чистовая отделка","Укладка, подрезка, покраска","Что учтено в чистовой отделке и какие материалы нужно покупать отдельно?"],
+    ["Доставка","Рейсы до объекта","Сколько доставок заложено и кто оплачивает дополнительные рейсы?"],
+    ["Подъём","Этаж и наличие грузового лифта","Как учтён подъём материалов на этаж, в том числе без грузового лифта?"],
+    ["Вывоз мусора","Мешки, погрузка и вывоз","Включены ли упаковка, вынос и вывоз строительного мусора?"],
+    ["Уборка","Состояние квартиры при сдаче","В каком виде сдаёте квартиру и что входит в уборку?"],
+    ["Другие расходы","Всё, что ещё не вошло в расчёт","Какие ещё расходы возможны и как согласуем их до начала работ?"]
+  ];
+  const by = id => document.getElementById(id);
+  const el = (tag, text, cls) => {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  };
+  const names = ['А','Б'];
+  const controls = [[],[]];
+  const format = new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
+  const money = n => format.format(n / 100) + ' ₽';
+  const display = (node, text) => {if (node.textContent !== text) node.textContent = text;};
+  function parse(input, error, required) {
+    const raw = input.value.trim().replace(/[\u00A0\u202F]/g,' ');
+    const ok = /^(?:\d{1,10}|\d{1,3}(?: \d{3}){1,3})(?:[,.]\d{1,2})?$/.test(raw);
+    const [int, dec=''] = ok ? raw.replace(/ /g,'').split(/[.,]/) : ['0'];
+    const n = Number(int)*100 + Number(dec.padEnd(2,'0'));
+    const valid = ok && n > 0 && n < 1000000000000;
+    const hint = valid ? '' : raw ? 'Введите сумму от 0,01 до 9 999 999 999,99 ₽' : required ? 'Уточните доплату' : '';
+    display(error,hint);
+    input.setAttribute('aria-describedby',error.id);
+    input.setAttribute('aria-invalid',String(!!hint));
+    return valid ? n : null;
+  }
+  lines.forEach(([name,sub],i) => {
+    const row=el('div','','row'),info=el('div');
+    info.append(el('strong',name),el('p',sub,'sub'));
+    row.append(info);
+    names.forEach((letter,j)=>{
+      const box=el('div'),lab=el('label','Смета '+letter),select=el('select');
+      const id='r'+i+'c'+j;
+      lab.htmlFor=select.id=id;
+      select.setAttribute('aria-label',name+', смета '+letter);
+      for(const [code,label] of [['ask','Уточнить'],['yes','Входит'],['plus','Доплата'],['skip','Не нужно']]) {
+        const option=el('option',label); option.value=code;select.append(option);
+      }
+      const extra=el('div','','extra'),title=el('label','Сверх сметы, ₽'),input=el('input'),error=el('div','','error');
+      title.htmlFor=input.id=id+'add';
+      input.inputMode='decimal';input.autocomplete='off';input.placeholder='Сумма';
+      error.id=input.id+'err';
+      input.setAttribute('aria-label',name+', доплата к смете '+letter+' в рублях');
+      extra.append(title,input,error);
+      const print=el('span','','print');
+      box.append(lab,select,extra,print);
+      row.append(box);
+      controls[j].push({select,extra,input,error,print});
+    });
+    by('items').append(row);
+  });
+  const letters=names.map((letter,j)=>{
+    const box=el('div','','ask'),label=el('label','Для подрядчика '+letter),q=el('textarea');
+    label.htmlFor=q.id='letter'+j;q.readOnly=true;
+    const copy=el('button','Скопировать вопросы '+letter),msg=el('p','','msg'),print=el('div','','print');
+    copy.type='button';msg.role='status';
+    copy.addEventListener('click',async()=>{
+      try {await navigator.clipboard.writeText(q.value);msg.textContent='Вопросы скопированы';}
+      catch {q.focus();q.select();msg.textContent='Текст выделен. Выберите «Копировать».';}
+    });
+    box.append(label,q,print,copy,msg);
+    by('requests').append(box);
+    return {msg,q,print};
+  });
+  function render(){
+    const amounts=names.map((letter,j)=>{
+      const input=by('base'+j),base=parse(input,by('base'+j+'err'),false);
+      input.parentNode.querySelector('.print').textContent=base===null?'Нет суммы':money(base);
+      let extra=0;
+      const ask=[];
+      controls[j].forEach((c,i)=>{
+        const value=c.select.value;
+        c.extra.hidden=value!=='plus';
+        c.input.disabled=c.extra.hidden;
+        const add=c.extra.hidden?null:parse(c.input,c.error,true);
+        const unknown=value==='ask'||(value==='plus'&&add===null);
+        if(unknown)ask.push(lines[i][2]);
+        if(add!==null)extra+=add;
+        display(c.print,add!==null?'Доплата '+money(add):unknown?'Уточнить':c.select.selectedOptions[0].textContent);
+      });
+      const {msg,q,print}=letters[j];
+      let note='Здравствуйте! ';
+      if(ask.length)note+='Уточните, пожалуйста, по вашей смете следующие позиции.\n\n'+ask.map((l,i)=>(i+1)+'. '+l).join('\n')+'\n\nЕсли что-то оплачивается отдельно, укажите сумму по каждой позиции.';
+      else note+='Подтвердите, пожалуйста, состав работ, итоговую сумму с доплатами, сроки этапов и порядок согласования изменений.';
+      if(q.value!==note){q.value=note;msg.textContent='';display(print,note);}
+      const total=base===null?null:base+extra;
+      display(by('sum'+j),total===null?'Нет суммы':money(total));
+      display(by('note'+j),'Доплаты '+money(extra)+' · Уточнить '+ask.length+' из '+lines.length);
+      return {total,count:ask.length};
+    });
+    const [a,b]=amounts;
+    let result;
+    if(a.total===null||b.total===null)result='Введите оба итога из смет, чтобы сравнить стоимость.';
+    else if(a.count||b.count)result='Это предварительные суммы. Сравнение появится, когда вы уточните все позиции.';
+    else if(controls[0].some((c,i)=>(c.select.value==='skip')!==(controls[1][i].select.value==='skip')))result='Состав работ различается. Сверьте строки с отметкой «Не нужно» и приведите предложения к одному объёму.';
+    else result=(a.total===b.total?'Суммы совпадают.':'Смета '+(a.total>b.total?'Б':'А')+' ниже на '+money(Math.abs(a.total-b.total))+'.')+' Проверьте объёмы работ, сроки и график оплаты.';
+    display(by('diff'),result);
+  }
+  by('sheet').addEventListener('input',render);
+  by('sheet').addEventListener('change',render);
+  by('print').addEventListener('click',()=>window.print());
+  window.addEventListener('pageshow',render);
+  render();by('sheet').hidden=false;
+})();
+</script>
+</body></html>
