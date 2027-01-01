@@ -15,20 +15,97 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../materials.css?v=3">
-</head>
+<style>#journal{margin:28px 0;padding:18px 0 0;border-top:3px solid var(--journal-tone);font:inherit;color:#192631;overflow-wrap:anywhere;scroll-margin-top:74px}
+#journal *{box-sizing:border-box}
+#journal h2{color:#192631;font-size:clamp(22px,4vw,27px);line-height:1.2;padding:0;border:0;margin:0 0 10px}
+#journal .jc-row{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap;justify-content:space-between}
+#journal .jc-row>a{font-weight:600;font-size:15px;line-height:1.4;display:inline}
+#journal .jc-tip{font-size:16px;line-height:1.5;color:#354657;margin:8px 0 16px}
+#journal a{color:var(--journal-tone);text-decoration:underline;text-underline-offset:3px;white-space:normal;line-height:1.42;background:none;display:inline;padding:0;overflow-wrap:anywhere}
+#journal details{margin:8px 0;padding:0;background:#fff;border:1px solid #d5dfe6;border-radius:10px}
+#journal summary{display:list-item;padding:14px;cursor:pointer;font-size:17px;font-weight:650;line-height:1.4;color:#172734}
+#journal summary::marker{color:var(--journal-tone)}
+#journal ol{list-style:none;padding:0 14px;margin:0}
+#journal li{padding:14px 0;margin:0;display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:8px 12px;border:0;border-top:1px solid #e0e6ea;line-height:1.46;align-items:center;color:#283848;font-size:16px;background:none;border-radius:0;box-shadow:none}
+#journal li:before{display:none}
+#journal time{font-weight:500;display:block;font-size:14px;color:#526373;margin:0 0 6px}
+#journal .jc-name{min-width:0;flex:1}
+#journal .jc-button{font:inherit;font-weight:600;font-size:14px;line-height:1.2;position:static;display:inline-block;background:var(--journal-tone);border:0;border-radius:8px;padding:10px 13px;margin:0;color:white;min-height:44px;max-width:100%;width:auto;cursor:pointer;white-space:normal}
+#journal .jc-button:focus-visible,#journal summary:focus-visible,#journal a:focus-visible{outline:2px solid #175995;outline-offset:3px}
+#journal input{width:100%;min-height:44px;grid-column:1/-1;font:inherit;border:1px solid #728494;padding:6px}
+#journal .jc-caption{padding:0 14px 10px;font-size:15px;color:#495967;margin:0}
+#journal .jc-status{font-size:14px;line-height:1.5;color:#4a5861;margin:8px 2px}
+#journal .jc-status:empty{display:none}
+@media(max-width:575px){#journal li{grid-template-columns:minmax(0,1fr)}#journal .jc-button{justify-self:start}}
+@media print{#journal .jc-button{display:none}}#journal{min-width:0;max-width:100%;background:#fff;color:#192631;padding:clamp(12px,3vw,22px);border-radius:8px}#journal .jc-name{min-width:0;overflow-wrap:anywhere}#journal li{max-width:100%}#journal details{margin-bottom:10px}#journal .jc-name a{line-height:1.55}#journal summary{line-height:1.4}#journal input{width:100%;min-width:0}#journal .jc-status:empty{display:none}</style></head>
 <body>
 <header class="dbar"><div class="dwrap dbar__in"><a class="brand" href="../index.html" aria-label="Квадрат Уюта 161, на сайт"><img class="brand__mark" src="../img/logo.png" width="28" height="40" alt="" decoding="async"><span>Квадрат Уюта 161</span></a><div class="dbar__act"><a class="btn btn--sm btn--line" href="../materials.html">Все материалы</a><a class="btn btn--sm" href="../index.html">На сайт</a></div></div></header>
 <main class="dwrap">
 <section class="dhero"><span class="dtag">Постоянная страница</span><h1>Всё по вашему проекту в одном месте</h1><p class="lead">Сохраните ссылку: здесь материалы, цифры и статус работ.</p></section>
 <nav class="toc" aria-label="Разделы страницы"><a href="#links">Материалы</a><a href="#stats">Цифры</a><a href="#status">Статус</a><a href="#next">План</a></nav>
 <section class="sec" id="links"><div class="sec__head"><h2>Материалы</h2></div><div class="grid3"><div class="mcard"><h3>Распаковка</h3><p>Клиенты, позиционирование, прогрев, дорожная карта.</p><a class="btn" href="../raspakovka.html">Открыть</a></div><div class="mcard"><h3>Рекомендации</h3><p>Сценарии видео, посты, сторис, тексты для площадок.</p><a class="btn" href="../recommendations.html">Открыть</a></div><div class="mcard"><h3>Карточки на картах</h3><p>Тексты, услуги, цены, логотип для Яндекса, 2ГИС, Google.</p><a class="btn" href="../cards.html">Открыть</a></div><div class="mcard"><h3>Отзывы</h3><p>Как собрать первые, QR-плакат, десять ответов.</p><a class="btn" href="../reviews.html">Открыть</a></div><div class="mcard"><h3>Карта каналов</h3><p>Методика и план посевов в Telegram, калькулятор.</p><a class="btn" href="../channels.html">Открыть</a></div><div class="mcard"><h3>Скрипты, презентация, холодные сообщения</h3><p>Материалы для продаж.</p><a class="btn" href="../materials.html">Открыть</a></div></div></section>
-<section class="sec" id="stats"><div class="sec__head"><h2>Цифры месяца</h2></div><p class="sec__intro">Первые заходы из поиска обычно появляются через несколько недель, позиции в поиске через 2-4 месяца. Пока прочерки: счётчик Метрики и Вебмастер ещё не подключены.</p><div class="kpi"><div><b>0</b>статей опубликовано (4 готовы к согласованию)</div><div><b>-</b>визитов из поиска</div><div><b>-</b>заявок с сайта</div><div><b>-</b>запросов в топ-10</div></div></section>
-<section class="sec" id="status"><div class="sec__head"><h2>Статус работ</h2></div><div class="grid2"><div class="block"><h3>Готово</h3><ul class="list"><li>Сайт на вашем домене с защищённым соединением</li><li>SEO-настройка: заголовки, описания, адреса страниц, разметка</li><li>Четыре страницы услуг: квартиры, дома и коттеджи, офисы и магазины, дизайн интерьера</li><li>Политика конфиденциальности, согласие на обработку данных, cookie-плашка</li><li>Блог подключён, четыре статьи ждут согласования</li><li>Скрипты продаж, презентация, холодные сообщения</li><li>Распаковка, Рекомендации, карточки на картах, отзывы, карта каналов</li></ul></div><div class="block"><h3>Ждём от вас</h3><ul class="list"><li>Реквизиты оператора (ИНН и ОГРНИП) для политики конфиденциальности: <mark class="need">пока стоит заглушка</mark></li><li>Метатеги подтверждения Яндекс Вебмастера и Google Search Console (по инструкции)</li><li>Номер счётчика Яндекс Метрики и цель «Заявка»</li><li>Адрес офиса (если принимаете клиентов) и подтверждение графика 9:00-20:00</li><li>Ссылки на карточки на картах после их создания</li><li>Реальные фото объектов ссылкой на Яндекс.Диск или Google Диск</li><li>Согласование статей блога: кнопка «Опубликовать» в личном кабинете</li></ul></div></div></section>
-<section class="sec" id="next"><div class="sec__head"><h2>План на следующий месяц</h2></div><ol class="olist"><li>Подтвердить сайт в Вебмастере и Search Console, подключить Метрику и цель «Заявка».</li><li>Завести карточки на картах и собрать первые отзывы.</li><li>Добавить на сайт реальные фото объектов и отзывы с картой.</li><li>Опубликовать статьи блога: две в неделю первый месяц, дальше по одной.</li><li>Запустить первую волну посевов в Telegram по плану на странице «Карта каналов».</li></ol></section>
+<section class="sec" id="stats"><div class="sec__head"><h2>Цифры проекта</h2></div><p class="sec__intro">Количество публикаций сверяется с блогом. Прочерк означает, что показатель за выбранный период ещё не подтверждён данными аналитики.</p><div class="kpi"><div><b data-articles-count>7</b>публикаций в блоге</div><div><b>-</b>визитов из поиска</div><div><b>-</b>заявок с сайта</div><div><b>-</b>запросов в топ-10</div></div></section>
+<section id="journal" style="--journal-tone:#31596d" aria-label="Статьи блога"><div class="jc-row"><h2>Статьи в блоге</h2><a href="../blog/" target="_blank" rel="noopener">Открыть блог ↗</a></div><p class="jc-tip">До начала работ с электриком удобно обсудить план розеток. Для разговора в конце ремонта пригодится список проверок перед приёмкой квартиры.</p><div data-papers><details><summary>Опубликовано · 7</summary><ol><li><div class="jc-name"><a href="https://cvadrat-uyuta161.ru/blog/elektrika-pered-remontom-plan/" target="_blank" rel="noopener">План электрики перед ремонтом квартиры: что обсудить на замере</a></div></li><li><div class="jc-name"><a href="https://cvadrat-uyuta161.ru/blog/priemka-remonta-kvartiry-list/" target="_blank" rel="noopener">Приёмка ремонта квартиры: что проверить перед завершением работ</a></div></li><li><div class="jc-name"><a href="https://cvadrat-uyuta161.ru/blog/remont-sanuzla-pod-klyuch-rostov/" target="_blank" rel="noopener">Ремонт санузла под ключ: что проверить на каждом этапе</a></div></li><li><div class="jc-name"><a href="https://cvadrat-uyuta161.ru/blog/stoimost-remonta-kvartiry-pod-klyuch-rostov/" target="_blank" rel="noopener">Стоимость ремонта квартиры под ключ в Ростове-на-Дону: из чего складывается цена</a></div></li><li><div class="jc-name"><a href="https://cvadrat-uyuta161.ru/blog/remont-novostroyki-chernovaya-i-chistovaya/" target="_blank" rel="noopener">Ремонт в новостройке: что входит в черновую и чистовую отделку</a></div></li><li><div class="jc-name"><a href="https://cvadrat-uyuta161.ru/blog/kak-proverit-podryadchika-i-dogovor-na-remont/" target="_blank" rel="noopener">Как проверить подрядчика для ремонта квартиры и на что смотреть в договоре</a></div></li><li><div class="jc-name"><a href="https://cvadrat-uyuta161.ru/blog/etapy-remonta-kvartiry-chto-v-smete/" target="_blank" rel="noopener">Этапы ремонта квартиры: порядок работ и что должно быть в смете</a></div></li></ol></details></div><div class="jc-status" role="status"></div></section>
+<section class="sec" id="status"><div class="sec__head"><h2>Статус работ</h2></div><div class="grid2"><div class="block"><h3>Готово</h3><ul class="list"><li>Сайт на вашем домене с защищённым соединением</li><li>SEO-настройка: заголовки, описания, адреса страниц, разметка</li><li>Четыре страницы услуг: квартиры, дома и коттеджи, офисы и магазины, дизайн интерьера</li><li>Политика конфиденциальности, согласие на обработку данных, cookie-плашка</li><li>Опубликованные статьи доступны <a href="#journal">в разделе блога</a></li><li>Скрипты продаж, презентация, холодные сообщения</li><li>Распаковка, Рекомендации, карточки на картах, отзывы, карта каналов</li></ul></div><div class="block"><h3>Ждём от вас</h3><ul class="list"><li>Реквизиты оператора (ИНН и ОГРНИП) для политики конфиденциальности: <mark class="need">пока стоит заглушка</mark></li><li>Метатеги подтверждения Яндекс Вебмастера и Google Search Console (по инструкции)</li><li>Номер счётчика Яндекс Метрики и цель «Заявка»</li><li>Адрес офиса (если принимаете клиентов) и подтверждение графика 9:00-20:00</li><li>Ссылки на карточки на картах после их создания</li><li>Реальные фото объектов ссылкой на Яндекс.Диск или Google Диск</li></ul></div></div></section>
+<section class="sec" id="next"><div class="sec__head"><h2>План на следующий месяц</h2></div><ol class="olist"><li>Подтвердить сайт в Вебмастере и Search Console, подключить Метрику и цель «Заявка».</li><li>Завести карточки на картах и собрать первые отзывы.</li><li>Добавить на сайт реальные фото объектов и отзывы с картой.</li><li>Подобрать для заказчика статью по этапу ремонта и отправить ссылку перед замером.</li><li>Запустить первую волну посевов в Telegram по плану на странице «Карта каналов».</li></ol></section>
 </main>
 <footer class="dwrap"><div class="dfoot"><span>© 2026 Квадрат Уюта 161. Ростов-на-Дону и Ростовская область</span><nav class="dfoot__nav" aria-label="Страницы сайта"><a href="../index.html">Главная</a></nav></div></footer>
 
 
 <script src="../cookie.js" defer data-hit></script>
-</body>
+<script>(()=>{
+ const sec=document.querySelector('#journal'),list=sec.querySelector('[data-papers]'),notice=sec.querySelector('.jc-status');
+ const blog=new URL('../blog/',document.baseURI);const allowed=new Set(Array.from(sec.querySelectorAll('a[href*="/blog/preview/"]'),a=>a.href));
+ function safe(raw,preview=false){
+  if(typeof raw!=='string')return '';
+  try{const a=new URL(raw,document.baseURI);
+   if(a.origin!==blog.origin||!a.href.startsWith(blog.href)||a.hash||a.search)return '';
+   const path=a.pathname.slice(blog.pathname.length);
+   if(preview)return /^preview\/[\w-]+\/[\w-]+\/$/.test(path)?a.href:'';
+   return /^[\w-]+\/$/.test(path)&&path!=='preview/'?a.href:'';
+  }catch{return ''}
+ }
+ function make(tag,s,c){const el=document.createElement(tag);if(s)el.textContent=s;if(c)el.className=c;return el}
+ function row(a,allowCopy){
+   const item=make('li'),text=make('div',null,'jc-name');
+   const link=make('a',a.title);link.href=a.url;link.target='_blank';link.rel='noopener';text.append(link);item.append(text);
+   if(allowCopy){
+    const btn=make('button','Скопировать ссылку','jc-button');btn.type='button';btn.setAttribute('aria-label','Скопировать ссылку. '+a.title);
+    btn.onclick=async()=>{
+      item.querySelector('input')?.remove();
+      try{await navigator.clipboard.writeText(a.url);btn.textContent='Скопировано';setTimeout(()=>btn.textContent='Скопировать ссылку',1800);}
+      catch{const box=make('input');box.value=a.url;box.readOnly=true;box.setAttribute('aria-label','Ссылка для ручного копирования');item.append(box);box.focus();box.select();btn.textContent='Скопировать вручную'}
+    };item.append(btn);
+   }
+   return item;
+ }
+ function section(label,items,open=false,tip=''){
+   const part=make('details');part.open=open;part.append(make('summary',label+' · '+items.length));
+   if(tip)part.append(make('p',tip,'jc-caption'));
+   const ol=make('ol');ol.append(...items);part.append(ol);return part
+ }
+ function paint(data){
+   const keys=['published','awaiting','scheduled'];
+   if(!keys.every(k=>Array.isArray(data[k])&&data[k].every(a=>typeof a.title==='string'&&a.title.trim())))throw Error();
+   const pub=data.published.map(a=>({title:a.title,url:safe(a.url)}));
+   if(!pub.length||pub.some(a=>!a.url)||new Set(pub.map(a=>a.url)).size!==pub.length)throw Error();
+   const parts=[section('Опубликовано',pub.map(a=>row(a,true)),pub.length<=4||sec.hasAttribute('data-full'))];
+   if(data.scheduled.length){
+    const planned=data.scheduled.slice().sort((x,y)=>String(x.date).localeCompare(String(y.date))).map(a=>{
+      let li=make('li'),label=make('div',a.title,'jc-name');
+      if(/^\d{4}-\d\d-\d\d$/.test(a.date)){let w=make('time',a.date.split('-').reverse().join('.'));w.dateTime=a.date;label.prepend(w)}
+      li.append(label);return li});
+    parts.push(section('В плане',planned,false,'Даты предварительные. Ссылки появятся после выхода статей.'));
+   }
+   if(data.awaiting.length){
+    const review=data.awaiting.map(a=>{
+     if(allowed.has(a.preview_url)){const addr=safe(a.preview_url,true);if(addr)return row({url:addr,title:a.title},false)}
+     const li=make('li');li.append(make('div',a.title,'jc-name'));return li;
+    });
+    parts.push(section('На проверке',review,false,'Эти тексты ещё не опубликованы. Замечания можно передать в рабочем чате.'));
+   }
+   list.replaceChildren(...parts);const total=document.querySelector('[data-articles-count]');if(total)total.textContent=String(pub.length)
+ }
+ fetch(new URL('queue.json',blog),{cache:'no-store',credentials:'omit'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(paint).catch(()=>{notice.textContent='Не удалось загрузить очередь. Актуальный список публикаций можно открыть в блоге.'});
+})();</script></body>
 </html>
