@@ -208,6 +208,26 @@ fs.writeFileSync(path.join(outBlog, 'blog.css'), fs.readFileSync(path.join(ROOT,
 
 const authorName = CFG.author?.name || CFG.siteName;
 const ctaUrl = fixUrl(CFG.ctaUrl || '/#contact');
+// Only published article links carry the selected topic. Preserve the shared navigation.
+const articleTopics = {
+  "elektrika-pered-remontom-plan": "wiring",
+  "priemka-remonta-kvartiry-list": "handover",
+  "remont-sanuzla-pod-klyuch-rostov": "bathroom",
+  "stoimost-remonta-kvartiry-pod-klyuch-rostov": "estimate",
+  "remont-novostroyki-chernovaya-i-chistovaya": "newhome",
+  "kak-proverit-podryadchika-i-dogovor-na-remont": "agreement",
+  "etapy-remonta-kvartiry-chto-v-smete": "steps"
+};
+function articleWithTopic(a) {
+  const page = renderArticle(a);
+  if (!Object.prototype.hasOwnProperty.call(articleTopics, a.slug)) return page;
+  const key = articleTopics[a.slug];
+  return page.replace(/<main class="blog">[\s\S]*?<\/main>/, block => block
+    .replaceAll("href=\"/#contact\"", "href=\"/?topic=" + key + "#contact\"")
+    .replaceAll("href=\"https://cvadrat-uyuta161.ru/#contact\"", "href=\"https://cvadrat-uyuta161.ru/?topic=" + key + "#contact\"")
+  );
+}
+
 const cardHtml = (a, prefix = BASE + '/') => `<article class="b-card">
   ${a.fm.image ? `<a class="b-card__img" href="${prefix}blog/${a.slug}/"><img src="${esc(prefix + a.fm.image.replace(/^\//, ''))}" alt="${esc(a.fm.image_alt || a.fm.h1 || a.fm.title)}" loading="lazy"></a>` : ''}
   <div class="b-card__body">
@@ -284,7 +304,7 @@ loadChrome();
 
 for (const a of published) {
   fs.mkdirSync(path.join(outBlog, a.slug), { recursive: true });
-  fs.writeFileSync(path.join(outBlog, a.slug, 'index.html'), renderArticle(a));
+  fs.writeFileSync(path.join(outBlog, a.slug, 'index.html'), articleWithTopic(a));
 }
 const secret = CFG.previewSecret || CFG.siteName;
 const previewToken = slug => crypto.createHash('sha1').update(slug + secret).digest('hex').slice(0, 12);
